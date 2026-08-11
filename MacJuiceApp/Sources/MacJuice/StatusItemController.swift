@@ -282,9 +282,6 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         glass.style = .regular
         glass.cornerRadius = 26
         glass.focusRingType = .none
-        if #available(macOS 27.0, *) {
-            glass.effectIsInteractive = true
-        }
         glass.contentView = host
         glass.autoresizingMask = [.width, .height]
 

@@ -133,7 +133,7 @@ stable path that survives upgrades.
 ### From source
 
 ```sh
-git clone https://github.com/aakarsh-goyal/macjuice.git
+git clone https://github.com/raghavtripped/macjuice.git
 cd macjuice/MacJuiceApp
 ./Scripts/build.sh --install     # builds, ad-hoc signs, installs to /Applications, launches
 ```
