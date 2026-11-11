@@ -146,20 +146,19 @@ battery temperature, raw capacities, and adapter details.
 ## Install
 
 Requirements: macOS 15+ (the Liquid Glass panel needs macOS 26+; built for
-Apple Silicon, Intel untested), Xcode Command Line Tools
-(`xcode-select --install`).
+Apple Silicon, Intel untested). Xcode Command Line Tools
+(`xcode-select --install`) are only needed to build from source.
 
 ### Homebrew
 
 ```sh
-brew install aakarsh-goyal/macjuice/macjuice
-cp -R "$(brew --prefix)/opt/macjuice/MacJuice.app" /Applications/
-open /Applications/MacJuice.app
+brew install --cask aakarsh-goyal/macjuice/macjuice
 ```
 
-The formula builds from source on your machine, so there's no Gatekeeper
-quarantine to fight. The copy into /Applications gives Launch at Login a
-stable path that survives upgrades.
+The cask puts MacJuice.app straight into /Applications (a prebuilt, ad-hoc
+signed Apple Silicon build) and clears the download quarantine flag so it
+launches. Because the app sits at a stable path, Launch at Login survives
+upgrades (`brew upgrade --cask macjuice`).
 
 ### From source
 
@@ -203,6 +202,13 @@ carries over untouched. Query it with plain `sqlite3` whenever you like.
 
 ```sh
 # quit from the gear menu first (or: pkill -x MacJuice)
+brew uninstall --cask macjuice            # removes the app + login item
+brew uninstall --cask --zap macjuice      # ...and also erases recorded data and preferences
+```
+
+Without Homebrew:
+
+```sh
 rm -rf /Applications/MacJuice.app                          # removes app + login item
 rm -rf "$HOME/Library/Application Support/macjuice"        # optional: erase recorded data
 ```
